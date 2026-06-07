@@ -21,6 +21,7 @@ const upload = multer({ storage });
 router.post("/create", upload.single("photo"), async (req, res) => {
   try {
     const { name, age, email, phone, address } = req.body;
+    const photopath = req.file ? req.file.path : null;
 
     //Create student record with Base64-encoded image
     const newStudent = new Student({
@@ -29,6 +30,7 @@ router.post("/create", upload.single("photo"), async (req, res) => {
       email,
       phone,
       address,
+      photo: photopath
     });
     await newStudent.save();
     res
